@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VM VARIEDADES | Catálogo Digital</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #0f0f0f;
+            --bg-card: #181818;
+            --bg-input: #222222;
+            --accent-gold: #FFD700;
+            --accent-gold-hover: #e6c200;
+            --text-white: #FFFFFF;
+            --text-gray: #A0A0A0;
+            --text-dark: #111111;
+            --danger: #FF4D4D;
+            --success: #2ECC71;
+            --border-color: #2A2A2A;
+            --shadow-gold: 0 4px 20px rgba(255, 215, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 16px;
+            flex: 1;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 10px 20px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-container {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-gold), #8A7300);
+            padding: 3px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: var(--bg-dark);
+        }
+
+        .store-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: var(--text-white);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .store-name span {
+            color: var(--accent-gold);
+        }
+
+        .store-slogan {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .btn-whatsapp-top {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-whatsapp-top:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .scroll-indicator {
+            margin-top: 18px;
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-6px);}
+            60% {transform: translateY(-3px);}
+        }
+
+        .search-container {
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 20px 14px 48px;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-white);
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-gold);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-gray);
+            font-size: 1.1rem;
+        }
+
+        .categories-container {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 5px 0 15px 0;
+            scrollbar-width: none;
+        }
+
+        .categories-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-btn {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-white);
+            padding: 8px 18px;
+            border-radius: 20px;
+            white-space: nowrap;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cat-btn.active, .cat-btn:hover {
+            background-color: var(--accent-gold);
+            color: var(--text-dark);
+            border-color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 30px 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 4px solid var(--accent-gold);
+            padding-left: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (min-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 22px;
+            }
+        }
+
+        .product-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.3s, border-color 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 215, 0, 0.4);
+        }
+
+        .card-img-wrap {
+            width: 100%;
+            padding-top: 100%;
+            position: relative;
+            background-color: #222;
+        }
+
+        .card-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .tag-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background-color: var(--accent-gold);
+            color: var(--text-dark);
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .tag-off {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background-color: var(--danger);
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 3px 6px;
+            border-radius: 6px;
+            z-index: 2;
+        }
+
+        .card-content {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-status {
+            font-size: 0.7rem;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .status-available { color: var(--success); }
+        .status-unavailable { color: var(--danger); }
+
+        .product-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-white);
+            margin-bottom: 6px;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            height: 2.6em;
+        }
+
+        .price-container {
+            margin-bottom: 8px;
+        }
+
+        .old-price {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            text-decoration: line-through;
+            margin-right: 4px;
+        }
+
+        .current-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        .product-desc-short {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.3;
+            flex: 1;
+        }
+
+        .btn-interest {
+            background-color: var(--accent-gold);
+            color: var(--text-dark);
+            border: none;
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: background-color 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-interest:hover {
+            background-color: var(--accent-gold-hover);
+        }
+
+        .btn-interest.disabled {
+            background-color: #333;
+            color: #777;
+            cursor: not-allowed;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 16px;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            padding: 20px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .modal-img-wrap {
+            width: 100%;
+            height: 250px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            background-color: #222;
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .modal-price-wrap {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .modal-desc {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .modal-info-group {
+            background-color: var(--bg-input);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+        }
+
+        .modal-info-group div {
+            margin-bottom: 4px;
+        }
+
+        .admin-nav-link {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--accent-gold);
+            color: var(--text-dark);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            cursor: pointer;
+            z-index: 900;
+            font-size: 1.2rem;
+            transition: transform 0.2s;
+        }
+
+        .admin-nav-link:hover {
+            transform: scale(1.1);
+        }
+
+        .admin-modal {
+            max-width: 800px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            color: var(--text-gray);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-white);
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-gold);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            gap: 15px;
+            margin: 10px 0;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .image-upload-area {
+            border: 2px dashed var(--border-color);
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 10px;
+            background-color: var(--bg-input);
+            transition: border-color 0.3s;
+        }
+
+        .image-upload-area:hover {
+            border-color: var(--accent-gold);
+        }
+
+        .img-preview {
+            max-height: 120px;
+            margin-top: 10px;
+            border-radius: 6px;
+            display: none;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.85rem;
+        }
+
+        .admin-table th, .admin-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .admin-table th {
+            background-color: var(--bg-input);
+            color: var(--accent-gold);
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-action {
+            padding: 5px 8px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.75rem;
+            color: #fff;
+        }
+
+        .btn-edit { background-color: #3498db; }
+        .btn-delete { background-color: var(--danger); }
+        .btn-hide { background-color: #e67e22; }
+
+        footer {
+            background-color: #080808;
+            border-top: 1px solid var(--border-color);
+            padding: 30px 16px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer-logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 10px auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .social-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-btn:hover {
+            background-color: var(--accent-gold);
+            color: var(--text-dark);
+        }
+
+        .copyright {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- TOPO DO CATÁLOGO -->
+        <header>
+            <div class="logo-container">
+                <svg class="logo-img" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="VM Variedades Logo">
+                    <circle cx="100" cy="100" r="95" fill="#0f0f0f" stroke="#FFD700" stroke-width="4"/>
+                    <text x="100" y="115" font-family="'Poppins', sans-serif" font-size="65" font-weight="800" fill="#FFD700" text-anchor="middle" letter-spacing="2">VM</text>
+                    <text x="100" y="165" font-family="'Poppins', sans-serif" font-size="16" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">VARIEDADES</text>
+                </svg>
+            </div>
+            <h1 class="store-name">VM <span>VARIEDADES</span></h1>
+            <p class="store-slogan">"Tudo que você precisa, em um só lugar!"</p>
+            
+            <a href="#" id="topWhatsappBtn" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-top">
+                <i class="fa-brands fa-whatsapp"></i> FALAR NO WHATSAPP
+            </a>
+
+            <div class="scroll-indicator">
+                <i class="fa-solid fa-chevron-down"></i> Confira nossos produtos
+            </div>
+        </header>
+
+        <!-- BARRA DE PESQUISA -->
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="searchInput" class="search-input" placeholder="Pesquisar produto...">
+        </div>
+
+        <!-- CATEGORIAS -->
+        <div class="categories-container" id="categoriesBar">
+            <button class="cat-btn active" id="btn-cat-Todos">Todos</button>
+            <button class="cat-btn" id="btn-cat-Ofertas">🔥 Ofertas</button>
+            <button class="cat-btn" id="btn-cat-Eletrônicos">Eletrônicos</button>
+            <button class="cat-btn" id="btn-cat-Casa">Casa</button>
+            <button class="cat-btn" id="btn-cat-Beleza">Beleza</button>
+            <button class="cat-btn" id="btn-cat-Utilidades">Utilidades</button>
+            <button class="cat-btn" id="btn-cat-Brinquedos">Brinquedos</button>
+            <button class="cat-btn" id="btn-cat-Papelaria">Papelaria</button>
+            <button class="cat-btn" id="btn-cat-Moda">Moda</button>
+            <button class="cat-btn" id="btn-cat-Acessórios">Acessórios</button>
+        </div>
+
+        <!-- SEÇÕES DO CATÁLOGO -->
+        <div id="catalogSections">
+            <section id="sec-ofertas">
+                <h2 class="section-title"><i class="fa-solid fa-fire" style="color: #ff4d4d;"></i> Ofertas</h2>
+                <div class="products-grid" id="grid-ofertas"></div>
+            </section>
+
+            <section id="sec-destaques">
+                <h2 class="section-title"><i class="fa-solid fa-star" style="color: #FFD700;"></i> Destaques</h2>
+                <div class="products-grid" id="grid-destaques"></div>
+            </section>
+
+            <section id="sec-novidades">
+                <h2 class="section-title"><i class="fa-solid fa-sparkles" style="color: #3498db;"></i> Novidades</h2>
+                <div class="products-grid" id="grid-novidades"></div>
+            </section>
+
+            <section id="sec-todos">
+                <h2 class="section-title"><i class="fa-solid fa-bag-shopping"></i> Todos os Produtos</h2>
+                <div class="products-grid" id="grid-todos"></div>
+            </section>
+        </div>
+    </div>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <svg class="footer-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="VM Variedades Logo Rodapé">
+            <circle cx="100" cy="100" r="95" fill="#0f0f0f" stroke="#FFD700" stroke-width="4"/>
+            <text x="100" y="125" font-family="'Poppins', sans-serif" font-size="70" font-weight="800" fill="#FFD700" text-anchor="middle">VM</text>
+        </svg>
+        <h3 style="font-size: 1.1rem; font-weight: 700;">VM VARIEDADES</h3>
+        <p style="font-size: 0.8rem; color: var(--text-gray);">Tudo que você precisa, em um só lugar!</p>
+
+        <div style="margin: 15px 0;">
+            <a href="#" id="footerWhatsappBtn" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-top" style="padding: 10px 20px; font-size: 0.85rem;">
+                <i class="fa-brands fa-whatsapp"></i> FALAR NO WHATSAPP
+            </a>
+        </div>
+
+        <div class="social-links">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" id="socialWa" target="_blank" rel="noopener noreferrer" class="social-btn"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="tel:5586921429187" class="social-btn"><i class="fa-solid fa-phone"></i></a>
+        </div>
+
+        <p class="copyright">&copy; VM Variedades — Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- MODAL DETALHES DO PRODUTO -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" id="btnCloseModal" aria-label="Fechar Modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-img-wrap">
+                <img id="mImg" class="modal-img" src="" alt="Imagem do Produto">
+            </div>
+            <h2 id="mTitle" class="modal-title"></h2>
+            <div class="modal-price-wrap">
+                <span id="mOldPrice" class="old-price"></span>
+                <span id="mPrice" class="current-price" style="font-size: 1.4rem;"></span>
+                <span id="mBadge" class="tag-off" style="position:static;"></span>
+            </div>
+            <div id="mStatus" class="product-status" style="margin-bottom: 12px; font-size: 0.85rem;"></div>
+            <p id="mDesc" class="modal-desc"></p>
+            
+            <div class="modal-info-group">
+                <div id="mColors"><strong>Cores:</strong> <span id="mColorsVal">Diversas</span></div>
+                <div id="mSizes"><strong>Tamanhos:</strong> <span id="mSizesVal">Único</span></div>
+                <div><strong>Categoria:</strong> <span id="mCatVal"></span></div>
+            </div>
+
+            <a href="#" id="mWaBtn" target="_blank" rel="noopener noreferrer" class="btn-interest" style="padding: 14px; font-size: 0.95rem;">
+                <i class="fa-brands fa-whatsapp"></i> TENHO INTERESSE
+            </a>
+        </div>
+    </div>
+
+    <!-- BOTÃO FLUTUANTE DE ACESSO ADMIN -->
+    <div class="admin-nav-link" id="btnOpenAdmin" title="Painel Administrativo">
+        <i class="fa-solid fa-lock"></i>
+    </div>
+
+    <!-- MODAL PAINEL ADMINISTRATIVO -->
+    <div class="modal-overlay" id="adminModal">
+        <div class="modal-content admin-modal">
+            <button class="modal-close" id="btnCloseAdminModal" aria-label="Fechar Painel Admin"><i class="fa-solid fa-xmark"></i></button>
+            
+            <!-- TELA DE LOGIN ADMIN -->
+            <div id="adminLoginView">
+                <h2 style="margin-bottom: 15px; color: var(--accent-gold);"><i class="fa-solid fa-user-shield"></i> Login Admin</h2>
+                <div class="form-group">
+                    <label for="adminPasswordInput">Senha de Acesso</label>
+                    <input type="password" id="adminPasswordInput" class="form-control" placeholder="Digite a senha">
+                </div>
+                <button class="btn-interest" id="btnLoginAdmin">ENTRAR NO PAINEL</button>
+            </div>
+
+            <!-- TELA PAINEL ADMIN -->
+            <div id="adminPanelView" style="display: none;">
+                <div class="admin-header">
+                    <h3><i class="fa-solid fa-sliders"></i> Painel da Loja</h3>
+                    <button class="btn-action btn-delete" id="btnLogoutAdmin">Sair</button>
+                </div>
+
+                <!-- CONFIG WHATSAPP -->
+                <div class="form-group" style="background-color: var(--bg-input); padding: 10px; border-radius: 8px;">
+                    <label for="cfgWhatsapp"><i class="fa-brands fa-whatsapp"></i> Número do WhatsApp (com DDD)</label>
+                    <div style="display:flex; gap:10px;">
+                        <input type="text" id="cfgWhatsapp" class="form-control" placeholder="5586921429187">
+                        <button class="btn-interest" style="width: auto; padding: 0 15px;" id="btnSaveConfig">Salvar</button>
+                    </div>
+                </div>
+
+                <!-- ORDENAÇÃO -->
+                <div class="form-group">
+                    <label for="cfgSort">Ordem Padrão dos Produtos</label>
+                    <select id="cfgSort" class="form-control">
+                        <option value="recent">Mais recentes primeiro</option>
+                        <option value="oldest">Mais antigos primeiro</option>
+                        <option value="price-low">Menor preço</option>
+                        <option value="price-high">Maior preço</option>
+                    </select>
+                </div>
+
+                <hr style="border-color: var(--border-color); margin: 20px 0;">
+
+                <h4 id="formAdminTitle" style="margin-bottom: 10px; color: var(--accent-gold);">+ Adicionar Novo Produto</h4>
+                <form id="productForm">
+                    <input type="hidden" id="pId">
+                    <div class="form-group">
+                        <label for="pName">Nome do Produto</label>
+                        <input type="text" id="pName" class="form-control" required placeholder="Ex: Caixa de Som Bluetooth">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pPrice">Preço (R$)</label>
+                            <input type="number" step="0.01" id="pPrice" class="form-control" required placeholder="159.90">
+                        </div>
+                        <div class="form-group">
+                            <label for="pOldPrice">Preço Promocional (R$)</label>
+                            <input type="number" step="0.01" id="pOldPrice" class="form-control" placeholder="199.90 (opcional)">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="pDesc">Descrição</label>
+                        <textarea id="pDesc" class="form-control" rows="3" required placeholder="Descrição completa do produto..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pCat">Categoria</label>
+                            <select id="pCat" class="form-control">
+                                <option value="Eletrônicos">Eletrônicos</option>
+                                <option value="Casa">Casa</option>
+                                <option value="Beleza">Beleza</option>
+                                <option value="Utilidades">Utilidades</option>
+                                <option value="Brinquedos">Brinquedos</option>
+                                <option value="Papelaria">Papelaria</option>
+                                <option value="Moda">Moda</option>
+                                <option value="Acessórios">Acessórios</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pAvailable">Disponibilidade</label>
+                            <select id="pAvailable" class="form-control">
+                                <option value="true">🟢 Disponível</option>
+                                <option value="false">🔴 Indisponível</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- FOTO UPLOAD -->
+                    <div class="form-group">
+                        <label>Foto do Produto</label>
+                        <div class="image-upload-area" id="uploadArea">
+                            <i class="fa-solid fa-camera" style="font-size: 1.5rem; color: var(--accent-gold);"></i>
+                            <p style="font-size: 0.8rem; margin-top: 5px;">📷 Clique para selecionar foto ou cole uma URL</p>
+                            <input type="file" id="pImgFile" accept="image/*" style="display:none;">
+                            <img id="pImgPreview" class="img-preview" alt="Preview da Imagem Selecionada">
+                        </div>
+                        <input type="text" id="pImgUrl" class="form-control" placeholder="Ou cole a URL da imagem aqui">
+                    </div>
+
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" id="pIsOffer"> 🔥 Colocar em Oferta</label>
+                        <label><input type="checkbox" id="pIsFeatured"> ⭐ Marcar Destaque</label>
+                        <label><input type="checkbox" id="pIsNew"> 🆕 Marcar Novidade</label>
+                    </div>
+
+                    <div style="display:flex; gap:10px; margin-top: 15px;">
+                        <button type="submit" class="btn-interest" style="flex:1;">SALVAR PRODUTO</button>
+                        <button type="button" class="btn-action" style="background:#555;" id="btnCancelProduct">Cancelar</button>
+                    </div>
+                </form>
+
+                <hr style="border-color: var(--border-color); margin: 25px 0;">
+
+                <h4><i class="fa-solid fa-list"></i> Meus Produtos Cadastrados</h4>
+                <div style="overflow-x: auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Foto</th>
+                                <th>Nome</th>
+                                <th>Preço</th>
+                                <th>Cat.</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminProductsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT INTEGRADO AO FIREBASE REALTIME DATABASE -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, push, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        // Configuração do Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyBdlmEegUFbgWHtkjVj6pn0c09P53XEi2k",
+            authDomain: "vm-variedades-ae402.firebaseapp.com",
+            databaseURL: "https://vm-variedades-ae402-default-rtdb.firebaseio.com",
+            projectId: "vm-variedades-ae402",
+            storageBucket: "vm-variedades-ae402.firebasestorage.app",
+            messagingSenderId: "177717665364",
+            appId: "1:177717665364:web:a1b1680bf423d3226a17c1"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        const DEFAULT_WHATSAPP = "5586921429187";
+        let products = [];
+        let whatsappNum = localStorage.getItem('vm_whatsapp') || DEFAULT_WHATSAPP;
+        let currentSort = localStorage.getItem('vm_sort') || 'recent';
+        let activeCategory = 'Todos';
+        let searchQuery = '';
+
+        const formatCurrency = (val) => Number(val).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+        const buildWhatsappUrl = (phone, text) => `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+
+        // OUVINTE EM TEMPO REAL DO FIREBASE
+        const productsRef = ref(db, 'produtos');
+        onValue(productsRef, (snapshot) => {
+            const data = snapshot.val();
+            products = [];
+            if (data) {
+                Object.keys(data).forEach(key => {
+                    products.push({
+                        id: key,
+                        ...data[key]
+                    });
+                });
+            }
+            renderCatalog();
+            renderAdminTable();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateWhatsappLinks();
+            document.getElementById('cfgWhatsapp').value = whatsappNum;
+            document.getElementById('cfgSort').value = currentSort;
+            
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                searchQuery = e.target.value.toLowerCase().trim();
+                renderCatalog();
+            });
+
+            // Registrar Eventos dos Botões de Categoria
+            const catButtons = document.querySelectorAll('.cat-btn');
+            catButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const catName = btn.id.replace('btn-cat-', '');
+                    filterCategory(catName);
+                });
+            });
+
+            // Eventos Modais e Form
+            document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+            document.getElementById('btnOpenAdmin').addEventListener('click', openAdminModal);
+            document.getElementById('btnCloseAdminModal').addEventListener('click', closeAdminModal);
+            document.getElementById('btnLoginAdmin').addEventListener('click', loginAdmin);
+            document.getElementById('btnLogoutAdmin').addEventListener('click', logoutAdmin);
+            document.getElementById('btnSaveConfig').addEventListener('click', saveConfig);
+            document.getElementById('productForm').addEventListener('submit', handleSaveProduct);
+            document.getElementById('btnCancelProduct').addEventListener('click', resetForm);
+            
+            document.getElementById('cfgSort').addEventListener('change', (e) => {
+                changeSortOrder(e.target.value);
+            });
+
+            document.getElementById('uploadArea').addEventListener('click', () => {
+                document.getElementById('pImgFile').click();
+            });
+
+            document.getElementById('pImgFile').addEventListener('change', (e) => {
+                previewImageFile(e.target);
+            });
+        });
+
+        function updateWhatsappLinks() {
+            const defaultMsg = "Olá! Vim pelo catálogo da VM Variedades e gostaria de mais informações!";
+            const waUrl = buildWhatsappUrl(whatsappNum, defaultMsg);
+            document.getElementById('topWhatsappBtn').href = waUrl;
+            document.getElementById('footerWhatsappBtn').href = waUrl;
+            document.getElementById('socialWa').href = waUrl;
+        }
+
+        function filterCategory(cat) {
+            activeCategory = cat;
+            const buttons = document.querySelectorAll('.cat-btn');
+            buttons.forEach(btn => {
+                if (btn.id === `btn-cat-${cat}`) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            renderCatalog();
+        }
+
+        function getSortedProducts(list) {
+            let sorted = [...list];
+            if (currentSort === 'recent') {
+                sorted.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            } else if (currentSort === 'oldest') {
+                sorted.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            } else if (currentSort === 'price-low') {
+                sorted.sort((a, b) => a.price - b.price);
+            } else if (currentSort === 'price-high') {
+                sorted.sort((a, b) => b.price - a.price);
+            }
+            return sorted;
+        }
+
+        function renderCatalog() {
+            const gridOfertas = document.getElementById('grid-ofertas');
+            const gridDestaques = document.getElementById('grid-destaques');
+            const gridNovidades = document.getElementById('grid-novidades');
+            const gridTodos = document.getElementById('grid-todos');
+
+            gridOfertas.innerHTML = '';
+            gridDestaques.innerHTML = '';
+            gridNovidades.innerHTML = '';
+            gridTodos.innerHTML = '';
+
+            let filtered = products.filter(p => !p.hidden);
+
+            if (searchQuery) {
+                filtered = filtered.filter(p => 
+                    (p.name && p.name.toLowerCase().includes(searchQuery)) || 
+                    (p.desc && p.desc.toLowerCase().includes(searchQuery)) ||
+                    (p.category && p.category.toLowerCase().includes(searchQuery))
+                );
+            }
+
+            if (activeCategory !== 'Todos') {
+                if (activeCategory === 'Ofertas') {
+                    filtered = filtered.filter(p => p.isOffer);
+                } else {
+                    filtered = filtered.filter(p => p.category === activeCategory);
+                }
+            }
+
+            const sortedList = getSortedProducts(filtered);
+            let countOfertas = 0, countDestaques = 0, countNovidades = 0;
+
+            sortedList.forEach(p => {
+                const card = createProductCard(p);
+                
+                if (searchQuery !== '' || (activeCategory !== 'Todos' && activeCategory !== 'Ofertas')) {
+                    gridTodos.appendChild(card);
+                } else {
+                    if (p.isOffer && activeCategory === 'Todos') {
+                        gridOfertas.appendChild(card.cloneNode(true));
+                        countOfertas++;
+                    }
+                    if (p.isFeatured && activeCategory === 'Todos') {
+                        gridDestaques.appendChild(card.cloneNode(true));
+                        countDestaques++;
+                    }
+                    if (p.isNew && activeCategory === 'Todos') {
+                        gridNovidades.appendChild(card.cloneNode(true));
+                        countNovidades++;
+                    }
+                    gridTodos.appendChild(card);
+                }
+            });
+
+            document.getElementById('sec-ofertas').style.display = (countOfertas > 0 && searchQuery === '' && activeCategory === 'Todos') ? 'block' : 'none';
+            document.getElementById('sec-destaques').style.display = (countDestaques > 0 && searchQuery === '' && activeCategory === 'Todos') ? 'block' : 'none';
+            document.getElementById('sec-novidades').style.display = (countNovidades > 0 && searchQuery === '' && activeCategory === 'Todos') ? 'block' : 'none';
+        }
+
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.onclick = () => openModal(product.id);
+
+            let priceHTML = `<span class="current-price">${formatCurrency(product.price)}</span>`;
+            let offBadge = '';
+            
+            if (product.oldPrice && Number(product.oldPrice) > Number(product.price)) {
+                const discount = Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100);
+                priceHTML = `<div><span class="old-price">${formatCurrency(product.oldPrice)}</span></div>` + priceHTML;
+                offBadge = `<span class="tag-off">${discount}% OFF</span>`;
+            }
+
+            let tagBadge = '';
+            if (product.isOffer) tagBadge = `<span class="tag-badge">🔥 OFERTA</span>`;
+            else if (product.isFeatured) tagBadge = `<span class="tag-badge">⭐ DESTAQUE</span>`;
+
+            const statusHTML = product.available 
+                ? `<span class="product-status status-available"><i class="fa-solid fa-circle" style="font-size: 6px;"></i> Disponível</span>`
+                : `<span class="product-status status-unavailable"><i class="fa-solid fa-circle" style="font-size: 6px;"></i> Indisponível</span>`;
+
+            const waMsg = `Olá! Vi este produto no catálogo da VM Variedades e tenho interesse.
+Produto: ${product.name}
+Valor: ${formatCurrency(product.price)}
+Gostaria de saber se ainda está disponível.`;
+            const waLink = buildWhatsappUrl(whatsappNum, waMsg);
+
+            const btnHTML = product.available
+                ? `<a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn-interest" onclick="event.stopPropagation()"><i class="fa-brands fa-whatsapp"></i> TENHO INTERESSE</a>`
+                : `<button class="btn-interest disabled" disabled onclick="event.stopPropagation()">Produto indisponível</button>`;
+
+            card.innerHTML = `
+                <div class="card-img-wrap">
+                    ${tagBadge}
+                    ${offBadge}
+                    <img src="${product.img}" class="card-img" alt="${product.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/300x300?text=VM+Variedades'">
+                </div>
+                <div class="card-content">
+                    ${statusHTML}
+                    <div class="product-name"></div>
+                    <div class="price-container">${priceHTML}</div>
+                    <div class="product-desc-short"></div>
+                    ${btnHTML}
+                </div>
+            `;
+
+            card.querySelector('.product-name').textContent = product.name;
+            card.querySelector('.product-desc-short').textContent = product.desc;
+
+            return card;
+        }
+
+        function openModal(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            const mImg = document.getElementById('mImg');
+            mImg.src = product.img;
+            mImg.alt = product.name;
+            document.getElementById('mTitle').textContent = product.name;
+            document.getElementById('mDesc').textContent = product.desc;
+            document.getElementById('mCatVal').textContent = product.category;
+
+            const mPrice = document.getElementById('mPrice');
+            const mOldPrice = document.getElementById('mOldPrice');
+            const mBadge = document.getElementById('mBadge');
+
+            mPrice.textContent = formatCurrency(product.price);
+            if (product.oldPrice && Number(product.oldPrice) > Number(product.price)) {
+                mOldPrice.textContent = formatCurrency(product.oldPrice);
+                const discount = Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100);
+                mBadge.textContent = `${discount}% OFF`;
+                mBadge.style.display = 'inline-block';
+            } else {
+                mOldPrice.textContent = '';
+                mBadge.style.display = 'none';
+            }
+
+            const mStatus = document.getElementById('mStatus');
+            mStatus.innerHTML = product.available 
+                ? `<span class="status-available"><i class="fa-solid fa-circle" style="font-size: 8px;"></i> Produto Disponível em Estoque</span>`
+                : `<span class="status-unavailable"><i class="fa-solid fa-circle" style="font-size: 8px;"></i> Indisponível no Momento</span>`;
+
+            const mWaBtn = document.getElementById('mWaBtn');
+            if (product.available) {
+                const waMsg = `Olá! Vi este produto no catálogo da VM Variedades e tenho interesse.
+Produto: ${product.name}
+Valor: ${formatCurrency(product.price)}
+Gostaria de saber se ainda está disponível.`;
+                mWaBtn.href = buildWhatsappUrl(whatsappNum, waMsg);
+                mWaBtn.className = "btn-interest";
+                mWaBtn.style.pointerEvents = "auto";
+                mWaBtn.innerHTML = `<i class="fa-brands fa-whatsapp"></i> TENHO INTERESSE`;
+            } else {
+                mWaBtn.href = "#";
+                mWaBtn.className = "btn-interest disabled";
+                mWaBtn.style.pointerEvents = "none";
+                mWaBtn.textContent = "PRODUTO INDISPONÍVEL";
+            }
+
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').classList.remove('active');
+        }
+
+        function openAdminModal() {
+            document.getElementById('adminModal').classList.add('active');
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.remove('active');
+        }
+
+        function loginAdmin() {
+            const pass = document.getElementById('adminPasswordInput').value;
+            if (pass === 'Deuséfiel26') {
+                document.getElementById('adminLoginView').style.display = 'none';
+                document.getElementById('adminPanelView').style.display = 'block';
+                renderAdminTable();
+            } else {
+                alert('Senha incorreta!');
+            }
+        }
+
+        function logoutAdmin() {
+            document.getElementById('adminLoginView').style.display = 'block';
+            document.getElementById('adminPanelView').style.display = 'none';
+            document.getElementById('adminPasswordInput').value = '';
+        }
+
+        function saveConfig() {
+            const newWa = document.getElementById('cfgWhatsapp').value.trim();
+            if (newWa) {
+                whatsappNum = newWa;
+                localStorage.setItem('vm_whatsapp', whatsappNum);
+                updateWhatsappLinks();
+                renderCatalog();
+                alert('Configurações salvas!');
+            }
+        }
+
+        function changeSortOrder(val) {
+            currentSort = val;
+            localStorage.setItem('vm_sort', currentSort);
+            renderCatalog();
+        }
+
+        function previewImageFile(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('pImgPreview');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function renderAdminTable() {
+            const tbody = document.getElementById('adminProductsTable');
+            tbody.innerHTML = '';
+
+            products.forEach(p => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><img src="${p.img}" alt="${p.name}" style="width:36px; height:36px; object-fit:cover; border-radius:4px;" onerror="this.src='https://via.placeholder.com/36'"></td>
+                    <td><strong class="td-name"></strong></td>
+                    <td>${formatCurrency(p.price)}</td>
+                    <td>${p.category}</td>
+                    <td>${p.available ? '🟢' : '🔴'} ${p.hidden ? '(Oculto)' : ''}</td>
+                    <td>
+                        <div class="admin-actions">
+                            <button class="btn-action btn-edit" data-id="${p.id}" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                            <button class="btn-action btn-hide" data-id="${p.id}" title="Ocultar/Exibir"><i class="fa-solid fa-eye-slash"></i></button>
+                            <button class="btn-action btn-delete" data-id="${p.id}" title="Excluir"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+
+                tr.querySelector('.td-name').textContent = p.name;
+                tr.querySelector('.btn-edit').addEventListener('click', () => editProduct(p.id));
+                tr.querySelector('.btn-hide').addEventListener('click', () => toggleHideProduct(p.id));
+                tr.querySelector('.btn-delete').addEventListener('click', () => deleteProduct(p.id));
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        // SALVAR NO FIREBASE (INSERIR OU EDITAR)
+        function handleSaveProduct(e) {
+            e.preventDefault();
+            const id = document.getElementById('pId').value;
+            const name = document.getElementById('pName').value.trim();
+            const price = parseFloat(document.getElementById('pPrice').value);
+            const oldPrice = parseFloat(document.getElementById('pOldPrice').value) || 0;
+            const desc = document.getElementById('pDesc').value.trim();
+            const category = document.getElementById('pCat').value;
+            const available = document.getElementById('pAvailable').value === 'true';
+            
+            const isOffer = document.getElementById('pIsOffer').checked;
+            const isFeatured = document.getElementById('pIsFeatured').checked;
+            const isNew = document.getElementById('pIsNew').checked;
+
+            const imgPreview = document.getElementById('pImgPreview');
+            const imgUrlInput = document.getElementById('pImgUrl').value.trim();
+            
+            let img = "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500&q=80";
+            if (imgPreview.style.display === 'block' && imgPreview.src) {
+                img = imgPreview.src;
+            } else if (imgUrlInput) {
+                img = imgUrlInput;
+            }
+
+            const productData = {
+                name,
+                price,
+                oldPrice,
+                desc,
+                category,
+                available,
+                isOffer,
+                isFeatured,
+                isNew,
+                img,
+                updatedAt: Date.now()
+            };
+
+            if (id) {
+                // Atualizar nó existente no Firebase Realtime Database
+                update(ref(db, 'produtos/' + id), productData)
+                    .then(() => {
+                        alert('Produto atualizado com sucesso no Firebase!');
+                        resetForm();
+                    })
+                    .catch((err) => alert('Erro ao atualizar: ' + err.message));
+            } else {
+                // Criar novo nó com chave única
+                productData.createdAt = Date.now();
+                productData.hidden = false;
+
+                push(ref(db, 'produtos'), productData)
+                    .then(() => {
+                        alert('Produto cadastrado com sucesso no Firebase!');
+                        resetForm();
+                    })
+                    .catch((err) => alert('Erro ao cadastrar: ' + err.message));
+            }
+        }
+
+        function editProduct(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+
+            document.getElementById('pId').value = p.id;
+            document.getElementById('pName').value = p.name;
+            document.getElementById('pPrice').value = p.price;
+            document.getElementById('pOldPrice').value = p.oldPrice || '';
+            document.getElementById('pDesc').value = p.desc;
+            document.getElementById('pCat').value = p.category;
+            document.getElementById('pAvailable').value = p.available ? 'true' : 'false';
+            
+            document.getElementById('pIsOffer').checked = p.isOffer || false;
+            document.getElementById('pIsFeatured').checked = p.isFeatured || false;
+            document.getElementById('pIsNew').checked = p.isNew || false;
+
+            document.getElementById('pImgUrl').value = (p.img && p.img.startsWith('data:')) ? '' : (p.img || '');
+            
+            const preview = document.getElementById('pImgPreview');
+            if (p.img) {
+                preview.src = p.img;
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+
+            document.getElementById('formAdminTitle').textContent = "✏️ Editar Produto";
+        }
+
+        function toggleHideProduct(id) {
+            const p = products.find(item => item.id === id);
+            if (p) {
+                update(ref(db, 'produtos/' + id), { hidden: !p.hidden });
+            }
+        }
+
+        function deleteProduct(id) {
+            if (confirm('Tem certeza que deseja excluir este produto?')) {
+                remove(ref(db, 'produtos/' + id));
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('productForm').reset();
+            document.getElementById('pId').value = '';
+            document.getElementById('pImgPreview').style.display = 'none';
+            document.getElementById('formAdminTitle').textContent = "+ Adicionar Novo Produto";
+        }
+    </script>
+</body>
+</html>
